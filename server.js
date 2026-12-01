@@ -109,7 +109,7 @@ function getPayPalPlanDefinitions() {
   // This is the Lite monthly plan ID confirmed in the supplied PayPal subscription details.
   const knownLiteMonthlyId = "P-5J253134VT1166157NG46YKQ";
   if (!definitions.some((item) => item.id === knownLiteMonthlyId)) {
-    definitions.push({ id: knownLiteMonthlyId, tier: "lite", credits: 15, interval: "monthly" });
+    definitions.push({ id: knownLiteMonthlyId, tier: "lite", credits: 30, interval: "monthly" });
   }
 
   return definitions;
