@@ -100,10 +100,10 @@ async function readJsonResponse(response) {
 
 function getPayPalPlanDefinitions() {
   const definitions = [
-    { id: process.env.PAYPAL_LITE_MONTHLY_PLAN, tier: "lite", credits: 15, interval: "monthly" },
-    { id: process.env.PAYPAL_LITE_YEARLY_PLAN, tier: "lite", credits: 15, interval: "yearly" },
-    { id: process.env.PAYPAL_PRO_MONTHLY_PLAN, tier: "pro", credits: 50, interval: "monthly" },
-    { id: process.env.PAYPAL_PRO_YEARLY_PLAN, tier: "pro", credits: 50, interval: "yearly" },
+   { id: process.env.PAYPAL_LITE_MONTHLY_PLAN, tier: "lite", credits: 30, interval: "monthly" },
+{ id: process.env.PAYPAL_LITE_YEARLY_PLAN, tier: "lite", credits: 30, interval: "yearly" },
+{ id: process.env.PAYPAL_PRO_MONTHLY_PLAN, tier: "pro", credits: 100, interval: "monthly" },
+{ id: process.env.PAYPAL_PRO_YEARLY_PLAN, tier: "pro", credits: 100, interval: "yearly" },
   ].filter((item) => Boolean(item.id));
 
   // This is the Lite monthly plan ID confirmed in the supplied PayPal subscription details.
@@ -125,14 +125,14 @@ function getDodoPlanDefinition(productId) {
     (productId === process.env.DODO_LITE_PRODUCT_ID ||
       productId === process.env.DODO_LITE_YEARLY_ID)
   ) {
-    return { tier: "lite", credits: 15 };
+    return { tier: "lite", credits: 30 };
   }
   if (
     productId &&
     (productId === process.env.DODO_PRO_PRODUCT_ID ||
       productId === process.env.DODO_PRO_YEARLY_ID)
   ) {
-    return { tier: "pro", credits: 50 };
+    return { tier: "pro", credits: 100 };
   }
   return null;
 }
@@ -636,7 +636,7 @@ async function handlePayPalSaleCompleted(event) {
     const userData = userSnap.data();
     let reset = false;
     if (userData.subscriptionId === subscriptionId && userData.subscriptionProvider === "paypal" && userData.subscriptionStatus === "active") {
-      const credits = userData.subscriptionTier === "pro" ? 50 : userData.subscriptionTier === "lite" ? 15 : null;
+      const credits = userData.subscriptionTier === "pro" ? 100 : userData.subscriptionTier === "lite" ? 30 : null;
       if (credits !== null) {
         transaction.update(userRef, {
           subscriptionCredits: credits,
